@@ -1,4 +1,4 @@
-# Task Management Application
+# Task Management Application [by LCU]
 
 ## Description
 A simple, web-based Task Management Application built with Python Flask, SQLite, HTML, CSS (Bootstrap), and JavaScript. It allows users to manage daily tasks efficiently.
