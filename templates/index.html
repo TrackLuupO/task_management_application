@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>Task Management Application</h1>
+    </header>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">
+            <span>{{ message }}</span>
+            <button type="button" class="close-btn">&times;</button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <div class="layout-grid">
+        <!-- Add Task Form -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Create New Task</h2>
+                </div>
+                <div class="card-body">
+                    <form method="POST" action="{{ url_for('add') }}">
+                        <div class="form-group">
+                            <label for="title">Title <span style="color:var(--danger)">*</span></label>
+                            <input type="text" class="form-control" id="title" name="title" required placeholder="e.g., Complete practical test">
+                        </div>
+                        <div class="form-group">
+                            <label for="description">Description <span style="color:var(--danger)">*</span></label>
+                            <textarea class="form-control" id="description" name="description" required placeholder="Add task details here..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Add Task</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Task List & Filters -->
+        <div>
+            <div class="card">
+                <div class="card-header">
+                    <h2>Your Tasks</h2>
+                    <!-- Filter Buttons -->
+                    <div class="filter-group">
+                        <a href="{{ url_for('index', status='All') }}" class="btn btn-sm btn-outline {% if current_filter == 'All' %}active{% endif %}">All</a>
+                        <a href="{{ url_for('index', status='Pending') }}" class="btn btn-sm btn-outline {% if current_filter == 'Pending' %}active{% endif %}">Pending</a>
+                        <a href="{{ url_for('index', status='Completed') }}" class="btn btn-sm btn-outline {% if current_filter == 'Completed' %}active{% endif %}">Completed</a>
+                    </div>
+                </div>
+                <div class="card-body">
+                    {% if tasks %}
+                        <div class="task-list">
+                            {% for task in tasks %}
+                                <div class="task-item">
+                                    <div class="task-header">
+                                        <h3 class="task-title {% if task['status'] == 'Completed' %}completed{% endif %}">
+                                            {{ task['title'] }}
+                                        </h3>
+                                        <span class="badge {% if task['status'] == 'Completed' %}badge-completed{% else %}badge-pending{% endif %}">
+                                            {{ task['status'] }}
+                                        </span>
+                                    </div>
+                                    <p class="task-desc">{{ task['description'] }}</p>
+                                    
+                                    <div class="task-actions">
+                                        <!-- Toggle Status Form -->
+                                        <form method="POST" action="{{ url_for('toggle', id=task['id']) }}">
+                                            <button type="submit" class="btn btn-sm {% if task['status'] == 'Pending' %}btn-success{% else %}btn-warning{% endif %}">
+                                                {% if task['status'] == 'Pending' %}Mark Completed{% else %}Mark Pending{% endif %}
+                                            </button>
+                                        </form>
+                                        
+                                        <!-- Edit Button -->
+                                        <a href="{{ url_for('edit', id=task['id']) }}" class="btn btn-sm btn-info">Edit</a>
+                                        
+                                        <!-- Delete Form -->
+                                        <form method="POST" action="{{ url_for('delete', id=task['id']) }}" onsubmit="confirmDelete(event)">
+                                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="text-center text-muted mt-3">No tasks found. Create one to get started!</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
