@@ -1,3 +1,6 @@
+# Task Management Application
+# Developed by TrackLuupO
+
 from flask import Flask, render_template, request, redirect, url_for, flash
 import sqlite3
 
