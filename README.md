@@ -24,5 +24,5 @@ A simple, web-based Task Management Application built with Python Flask, SQLite,
 
 ## Technical Stack
 - **Backend:** Python, Flask
-- **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript
+- **Frontend:** HTML5, CSS3 (Plain CSS), JavaScript
 - **Database:** SQLite3
