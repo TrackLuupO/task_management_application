@@ -1,14 +1,18 @@
+```text
 TaskManager/
 │
-├── app.py                  # Main Flask application
-├── init_db.py              # Database creation script
-├── schema.sql              # Database schema
-├── README.md               # Documentation (required for submission)
+├── app.py                  # Main Flask application (Backend logic & Routing)
+├── init_db.py              # Script to initialize the database
+├── schema.sql              # Database schema (Blueprint)
+├── README.md               # Project documentation
+│
 ├── templates/              # HTML Files
-│   ├── index.html          # Main page (View, Filter, Delete, Toggle)
+│   ├── index.html          # Main dashboard
 │   └── edit.html           # Edit task page
-└── static/                 # Optional: For custom CSS/JS
+│
+└── static/                 # Static Assets (Frontend styling & scripts)
     ├── css/
-    │   └── style.css
+    │   └── style.css       # Modern custom CSS (no frameworks)
     └── js/
-        └── script.js
+        └── script.js       # JavaScript for flash messages & confirmations
+```
